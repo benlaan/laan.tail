@@ -68,7 +68,7 @@ namespace Laan.Tools.Tail
 
         [XmlIgnore]
         public IShell Shell { get; set; }
-        
+
         [XmlIgnore]
         public bool WordWrap
         {
@@ -87,13 +87,13 @@ namespace Laan.Tools.Tail
         public ConfigAppearance Appearance { get; set; }
         public ConfigApplication Application { get; set; }
 
-        public ScrollBarVisibility ScrollbarVisibilty 
-        { 
+        public ScrollBarVisibility ScrollbarVisibilty
+        {
             get { return WordWrap ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto; }
         }
 
-        public TextWrapping TextWrapping 
-        { 
+        public TextWrapping TextWrapping
+        {
             get { return WordWrap ? TextWrapping.Wrap : TextWrapping.NoWrap; }
         }
 

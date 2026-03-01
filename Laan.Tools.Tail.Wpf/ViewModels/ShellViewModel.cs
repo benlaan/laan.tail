@@ -17,8 +17,6 @@ using System.Windows.Media;
 
 using Caliburn.Micro;
 
-using MahApps.Metro;
-
 using Microsoft.Win32;
 
 namespace Laan.Tools.Tail
@@ -65,7 +63,7 @@ namespace Laan.Tools.Tail
             FileNames = new ObservableCollection<string>();
             FileNames.CollectionChanged += FileNamesCollectionChanged;
 
-            _configWatcher = new FileSystemWatcher(Path.GetDirectoryName(Win.UserSettings.ConfigFile));
+            _configWatcher = new FileSystemWatcher(Path.GetDirectoryName(Laan.Tools.Tail.UserSettings.ConfigFile));
             _configWatcher.EnableRaisingEvents = true;
             _configWatcher.Changed += ConfigChanged;
         }
@@ -77,7 +75,7 @@ namespace Laan.Tools.Tail
 
         private void ConfigChanged(object sender, FileSystemEventArgs e)
         {
-            UserSettings = Win.UserSettings.Load();
+            UserSettings = Laan.Tools.Tail.UserSettings.Load();
             UserSettings.Shell = this;
             Execute.OnUIThread(ApplyConfiguration);
         }
@@ -114,7 +112,7 @@ namespace Laan.Tools.Tail
         private async Task<IList<BufferItem>> GetBuffer()
         {
             var buffer = await _currentService.Buffer();
-                
+
             return buffer
                 .Select(b => new BufferItem(UserSettings) { Line = b })
                 .ToList();
@@ -221,17 +219,15 @@ namespace Laan.Tools.Tail
             {
                 var currentRow = SelectedTab != null ? SelectedTab.CurrentRow : 0;
 
-                Accent accent = ThemeManager.DefaultAccents.First(a => a.Name == UserSettings.Appearance.AccentColor);
-                ThemeManager.ChangeTheme(Application.Current.MainWindow, accent, UserSettings.Appearance.Theme);
                 TabFileItems.Apply(tab => tab.TailService.ApplyConfiguration(UserSettings));
 
                 SetFont();
                 Reload(force: true);
                 Buffer.Apply(b => b.ApplyConfiguration(UserSettings));
-                
+
                 if (SelectedTab != null)
                     SelectedTab.CurrentRow = currentRow;
-                
+
                 Refresh();
             }
             catch (Exception ex)
@@ -251,7 +247,7 @@ namespace Laan.Tools.Tail
         //    {
         //        if (SelectedFile == null)
         //            return false;
-        //        
+        //
         //        FileInfo file = new FileInfo(SelectedFile.FileName);
         //        return !file.Attributes.HasFlag(FileAttributes.ReadOnly);
         //    }
@@ -337,7 +333,7 @@ namespace Laan.Tools.Tail
                         .Where(b => b.IsSelected)
                         .Select(b => b.Line)
                         .Join(Environment.NewLine);
-                    
+
                     Clipboard.SetText(text);
                 }
                 catch (Exception ex)
@@ -449,7 +445,7 @@ namespace Laan.Tools.Tail
         {
             Process.Start(new ProcessStartInfo()
             {
-                FileName = Win.UserSettings.ConfigFile,
+                FileName = Laan.Tools.Tail.UserSettings.ConfigFile,
                 UseShellExecute = true,
                 Verb = "Edit"
             });
@@ -514,7 +510,7 @@ namespace Laan.Tools.Tail
                 BufferListBox.ScrollIntoView(BufferListBox.SelectedItem);
             }
         }
- 
+
         public ObservableCollection<string> FileNames { get; set; }
 
         public int FindHeight { get { return FindShow ? 20 : 0; } }
@@ -527,7 +523,7 @@ namespace Laan.Tools.Tail
                 _findShow = value;
                 if (!_findShow)
                     FindText = "";
-                else 
+                else
                     GetComponent<TextBox>("FindText").Focus();
 
                 NotifyOfPropertyChange(() => FindShow);
@@ -542,10 +538,10 @@ namespace Laan.Tools.Tail
             {
                 _findText = value;
                 NotifyOfPropertyChange(() => FindText);
-                
+
                 if (FindText != "")
                     SearchText(FindText);
-                else 
+                else
                     Buffer.Apply(b => b.ApplyConfiguration(UserSettings));
             }
         }

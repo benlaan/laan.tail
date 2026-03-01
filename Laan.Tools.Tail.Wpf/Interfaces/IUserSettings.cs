@@ -12,7 +12,7 @@ namespace Laan.Tools.Tail
         TextWrapping TextWrapping { get; }
         ScrollBarVisibility ScrollbarVisibilty { get; }
         void Save();
-        
+
         List<Highlighter> Highlighters { get; set; }
         Configuration Tail { get; set; }
         ConfigAppearance Appearance { get; set; }
